@@ -1,0 +1,23 @@
+project:
+  name: soura-agi-core
+  wedge: continual-learning-episodic-memory
+  phase: 1
+
+compute:
+  device: cpu
+  max_ram_mb: 4096
+  seed: 42
+
+memory:
+  type: episodic_buffer
+  max_episodes: 1000
+  retrieval_top_k: 5
+  write_policy: novelty_salience
+
+evaluation:
+  metrics:
+    - average_accuracy
+    - backward_transfer
+    - forward_transfer
+    - peak_memory_mb
+    - step_latency_ms
